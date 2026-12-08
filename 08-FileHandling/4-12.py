@@ -1,18 +1,15 @@
 import csv
 
 def read_books(filename):
-    """Reads all rows from the CSV file and returns them as a list."""
     with open(filename, mode='r', newline='', encoding='utf-8') as file:
         reader = csv.reader(file)
         header = next(reader)
         return list(reader)
 
 def filter_by_genre(books, target_genre):
-    """Returns a list of books matching the specified genre."""
     return [book for book in books if book[2].strip() == target_genre]
 
 def save_books_to_file(filename, books):
-    """Writes a list of book rows to the specified text file."""
     with open(filename, mode='w', encoding='utf-8') as file:
         for book in books:
             file.write(','.join(book) + '\n')
